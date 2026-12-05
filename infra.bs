@@ -303,34 +303,42 @@ resolution algorithm".
 
 <p>Declare algorithms by stating their name, parameters, and return type, in the following form:
 
-<p class=exemplary-prose>To <dfn ignore>[algorithm name]</dfn>, given a [type1]
-<var ignore>[parameter1]</var>, a [type2] <var ignore>[parameter2]</var>, &hellip;, perform the
-following steps. They return a [return type].</p>
+<p class=exemplary-prose>To <dfn ignore>[algorithm name]</dfn>, given
+<var ignore>[parameter1]</var> ([type1]), <var ignore>[parameter2]</var> ([type2]), &hellip;,
+perform the following steps. They return a [return type].</p>
 
 <p>(For non-verb phrase algorithm names, use "To perform the
 <dfn ignore>[algorithm name]</dfn>&hellip;". See also [[#algorithm-params]] for more complicated
 parameter-declaration forms.)
 
 <p class=example id=example-algorithm-declaration>To <dfn ignore>parse an awesome format</dfn> given
-a [=byte sequence=] <var ignore>bytes</var>, perform the following steps. They return a
+<var ignore>bytes</var> (a [=byte sequence=]), perform the following steps. They return a
 [=string=] or null.
 
 <p>Algorithms which do not return a value use a shorter form. This same shorter form can be used even
 for algorithms that do return a value if the return type is relatively easy to infer from the
 algorithm steps:
 
-<p class=exemplary-prose>To <dfn ignore>[algorithm name]</dfn>, given a [type1]
-<var ignore>[parameter1]</var>, a [type2] <var ignore>[parameter2]</var>, &hellip;:</p>
+<p class=exemplary-prose>To <dfn ignore>[algorithm name]</dfn>, given
+<var ignore>[parameter1]</var> ([type1]), <var ignore>[parameter2]</var> ([type2]), &hellip;:</p>
 
 <p class=example id=example-algorithm-declaration-no-return>To
-<dfn ignore>parse an awesome format</dfn> given a [=byte sequence=] <var ignore>bytes</var>:
+<dfn ignore>parse an awesome format</dfn> given <var ignore>bytes</var> (a [=byte sequence=]):
 
 <p>Very short algorithms can be declared and specified using a single sentence:
 
 <p class=example id=example-algorithm-declaration-short>To <dfn ignore>parse an awesome format</dfn>
-given a [=byte sequence=] <var ignore>bytes</var>, return the result of
+given <var ignore>bytes</var> (a [=byte sequence=]), return the result of
 <a lt="ASCII uppercase">ASCII uppercasing</a> the <a lt="isomorphic decode">isomorphic decoding</a>
 of <var ignore>bytes</var>.
+
+<p>Introduce parameters using "given", except for parameters that read naturally as part of the
+algorithm's name. Those can follow the name directly or be introduced by a preposition, as
+<var ignore>source</var> is here:
+
+<p class=example id=example-algorithm-declaration-given>To <dfn ignore>queue a global task</dfn> on
+<var ignore>source</var> (a task source), given <var ignore>global</var> (a global object) and
+<var ignore>steps</var> (a series of steps):
 
 <p>Types should be included in algorithm declarations, but may be omitted if the parameter name is
 clear enough, or if they are otherwise clear from context. (For example, because the algorithm is
@@ -339,6 +347,20 @@ a simple wrapper around another one.)
 <p class=example id=example-algorithm-declaration-no-types>To
 <dfn ignore>load a classic script</dfn> given <var>url</var>, return the result of performing the
 internal script-loading algorithm given <var>url</var> and "<code>classic</code>".
+
+<p>A parameter's type is an implicit <a href=#assertions>assertion</a> that the corresponding
+argument is of that type. If a parameter accepts values of different types, list them separated by
+"or":
+
+<div class=example id=example-algorithm-declaration-union-type>
+ <p>To <dfn ignore>report a result</dfn> given <var ignore>result</var> (a [=string=] or
+ <a>failure</a>):
+
+ <ol class=brief>
+  <li>If <var ignore>result</var> is <a>failure</a>, then return.
+  <li>&hellip;
+ </ol>
+</div>
 
 
 <h3 id=algorithm-params>Parameters</h3>
@@ -351,18 +373,20 @@ such, and list them after any non-optional parameters. They can either be given 
 the algorithm body can check whether or not the argument was given. Concretely, use the following
 forms:
 
-<p class=exemplary-prose>&hellip; an optional [type] <var ignore>[parameter]</var> &hellip;
+<p class=exemplary-prose>&hellip; an optional <var ignore>[parameter]</var> ([type]) &hellip;
 
-<p class=exemplary-prose>&hellip; an optional [type] <var ignore>[parameter]</var> (default [default
-value]) &hellip;
+<p class=exemplary-prose>&hellip; <var ignore>[parameter]</var> ([type]) with default [default
+value] &hellip;
+
+<p>The latter form does not use "optional", as a parameter with a default value is always optional.
 
 <p>Optional <a>boolean</a> parameters must have a default value specified, and that default must be
 false.
 
 <div class=example id=example-algorithm-optional-positional-params>
- <p class=allow-2119>To <dfn ignore id=example-navigate-algo-positional>navigate</dfn> to a
- resource <var ignore>resource</var>, with an optional string <var ignore>navigationType</var> and
- an optional boolean <var ignore>exceptionsEnabled</var> (default false):
+ <p class=allow-2119>To <dfn ignore id=example-navigate-algo-positional>navigate</dfn> to
+ <var ignore>resource</var> (a resource), given an optional <var ignore>navigationType</var> (a
+ string) and <var ignore>exceptionsEnabled</var> (a boolean) with default false:
 
  <ol class=brief>
   <li>&hellip;
@@ -381,10 +405,10 @@ omitted, but only the trailing ones.
  <ul class=brief>
   <li><a href=#example-navigate-algo-positional>Navigate</a> to <var ignore>resource</var>.
 
-  <li><a href=#example-navigate-algo-positional>Navigate</a> to <var ignore>resource</var> with
+  <li><a href=#example-navigate-algo-positional>Navigate</a> to <var ignore>resource</var> given
   "<code>form submission</code>".
 
-  <li><a href=#example-navigate-algo-positional>Navigate</a> to <var ignore>resource</var> with
+  <li><a href=#example-navigate-algo-positional>Navigate</a> to <var ignore>resource</var> given
   "<code>form submission</code>" and true.
  </ul>
 
@@ -400,12 +424,12 @@ flexibility at the call site. Such parameters are marked up as both variables an
 linked to from their call sites.
 
 <div class=example id=example-algorithm-optional-named-params>
- <p class=allow-2119>To <dfn ignore id=example-navigate-algo-named>navigate</dfn> to a
- resource <var ignore>resource</var>, with an optional string
- <dfn ignore id=example-navigate-algo-navigationType><var ignore>navigationType</var></dfn> and an
- optional boolean
+ <p class=allow-2119>To <dfn ignore id=example-navigate-algo-named>navigate</dfn> to
+ <var ignore>resource</var> (a resource), given an optional
+ <dfn ignore id=example-navigate-algo-navigationType><var ignore>navigationType</var></dfn> (a
+ string) and
  <dfn ignore id=example-navigate-algo-exceptionsEnabled><var ignore>exceptionsEnabled</var></dfn>
- (default false):
+ (a boolean) with default false:
 
  <ol class=brief>
   <li>&hellip;
@@ -941,7 +965,7 @@ following steps return true:
 <hr>
 
 <div algorithm>
-<p>To <dfn export>isomorphic decode</dfn> a <a>byte sequence</a> <var>input</var>, return a
+<p>To <dfn export>isomorphic decode</dfn> <var>input</var> (a <a>byte sequence</a>), return a
 <a>string</a> whose <a for=string>code point length</a> is equal to <var>input</var>'s
 <a for="byte sequence">length</a> and whose <a>code points</a> have the same
 <a for="code point">values</a> as the <a for=byte>values</a> of <var>input</var>'s <a>bytes</a>, in
@@ -1330,7 +1354,7 @@ from <var>start</var> to the end of a <a>string</a> <var>string</var> is the
 <hr>
 
 <div algorithm>
-<p>To <dfn export>isomorphic encode</dfn> an <a>isomorphic string</a> <var>input</var>: return a
+<p>To <dfn export>isomorphic encode</dfn> <var>input</var> (an <a>isomorphic string</a>): return a
 <a>byte sequence</a> whose <a for="byte sequence">length</a> is equal to <var>input</var>'s
 <a for=string>code point length</a> and whose <a>bytes</a> have the same <a for=byte>values</a> as
 the <a for="code point">values</a> of <var>input</var>'s <a>code points</a>, in the same order.
@@ -1349,7 +1373,7 @@ the <a>string</a> with their corresponding <a>code point</a> in <a>ASCII upper a
 <a>ASCII lowercase</a> of <var>B</var>.
 
 <div algorithm>
-<p>To <dfn export>ASCII encode</dfn> an <a>ASCII string</a> <var>input</var>: return the
+<p>To <dfn export>ASCII encode</dfn> <var>input</var> (an <a>ASCII string</a>): return the
 <a>isomorphic encoding</a> of <var>input</var>.
 
 <p class=note><a>Isomorphic encode</a> and <a>UTF-8 encode</a> return the same <a>byte sequence</a>
@@ -1357,7 +1381,7 @@ for <var>input</var>.
 </div>
 
 <div algorithm>
-<p>To <dfn export>ASCII decode</dfn> a <a>byte sequence</a> <var>input</var>, run these steps:
+<p>To <dfn export>ASCII decode</dfn> <var>input</var> (a <a>byte sequence</a>):
 
 <ol>
  <li><p><a>Assert</a>: all bytes in <var>input</var> are <a>ASCII bytes</a>.
@@ -1389,9 +1413,10 @@ with a single U+0020 SPACE <a>code point</a>, and then remove any leading and tr
 <hr>
 
 <p>To <dfn export lt="collect a sequence of code points|collecting a sequence of code
-points">collect a sequence of <a>code points</a></dfn> meeting a condition <var>condition</var> from
-a <a>string</a> <var>input</var>, given a <dfn export for="string">position variable</dfn>
-<var>position</var> tracking the position of the calling algorithm within <var>input</var>:</p>
+points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> from
+<var>input</var> (a <a>string</a>), given <var>position</var> (a
+<dfn export for="string">position variable</dfn> tracking the position of the calling algorithm
+within <var>input</var>):</p>
 
 <ol>
  <li><p>Let <var>result</var> be the empty <a>string</a>.
@@ -1414,15 +1439,15 @@ a <a>string</a> <var>input</var>, given a <dfn export for="string">position vari
 <p class=note>In addition to returning the collected <a>code points</a>, this algorithm updates the
 <a>position variable</a> in the calling algorithm.
 
-<p>To <dfn export>skip ASCII whitespace</dfn> within a <a>string</a> <var>input</var> given a
-<a>position variable</a> <var>position</var>, <a>collect a sequence of code points</a> that are
+<p>To <dfn export>skip ASCII whitespace</dfn> within <var>input</var> (a <a>string</a>) given
+<var>position</var> (a <a>position variable</a>), <a>collect a sequence of code points</a> that are
 <a>ASCII whitespace</a> from <var>input</var> given <var>position</var>. The collected
 <a>code points</a> are not used, but <var>position</var> is still updated.
 
 <hr>
 
-<p>To <dfn export lt="strictly split|strictly split a string">strictly split a <a>string</a></dfn>
-<var>input</var> on a particular delimiter <a>code point</a> <var>delimiter</var>:</p>
+<p>To <dfn export lt="strictly split|strictly split a string">strictly split</dfn>
+<var>input</var> (a <a>string</a>) on <var>delimiter</var> (a <a>code point</a>):</p>
 
 <ol>
  <li><p>Let <var>position</var> be a <a>position variable</a> for <var>input</var>, initially
@@ -1459,8 +1484,8 @@ a <a>string</a> <var>input</var>, given a <dfn export for="string">position vari
 <a lt="split on commas">for commas</a> below, which are both more lenient in various ways involving
 interspersed <a>ASCII whitespace</a>.
 
-<p>To <dfn export lt="split on ASCII whitespace|split a string on ASCII whitespace">split a
-<a>string</a> <var>input</var> on ASCII whitespace</dfn>:
+<p>To <dfn export lt="split on ASCII whitespace|split a string on ASCII whitespace">split
+<var>input</var> (a <a>string</a>) on ASCII whitespace</dfn>:
 
 <ol>
  <li><p>Let <var>position</var> be a <a>position variable</a> for <var>input</var>, initially
@@ -1486,8 +1511,8 @@ interspersed <a>ASCII whitespace</a>.
  <li><p>Return <var>tokens</var>.
 </ol>
 
-<p>To <dfn export lt="split on commas|split a string on commas">split a <a>string</a>
-<var>input</var> on commas</dfn>:
+<p>To <dfn export lt="split on commas|split a string on commas">split <var>input</var> (a
+<a>string</a>) on commas</dfn>:
 
 <ol>
  <li><p>Let <var>position</var> be a <a>position variable</a> for <var>input</var>, initially
@@ -1526,9 +1551,8 @@ interspersed <a>ASCII whitespace</a>.
  <li><p>Return <var>tokens</var>.
 </ol>
 
-<p>To <dfn export for=string lt=concatenate|concatenation>concatenate</dfn> a <a for=/>list</a> of
-<a for=/>strings</a> <var>list</var>, using an optional separator string <var>separator</var>, run
-these steps:
+<p>To <dfn export for=string lt=concatenate|concatenation>concatenate</dfn> <var>list</var> (a
+<a for=/>list</a> of <a for=/>strings</a>), given an optional <var>separator</var> (a string):
 
 <ol>
  <li><p>If <var>list</var> <a for=list>is empty</a>, then return the empty string.
@@ -1539,7 +1563,7 @@ these steps:
  order, separated from each other by <var>separator</var>.
 </ol>
 
-<p class=example id=example-string-concatenate>To serialize a set <var>set</var>, return the
+<p class=example id=example-string-concatenate>To serialize <var>set</var> (a set), return the
 <a for=string>concatenation</a> of <var>set</var> using U+0020 SPACE.
 
 
@@ -1659,17 +1683,17 @@ list multiple assignment syntax is used.
  </ol>
 </div>
 
-<p>A <a>list</a>'s <a>equality</a>, given <a>lists</a> |a| and |b|, returns true if |a|'s
-<a for=list>size</a> is |b|'s <a for=list>size</a> and |a|[|i|] <a for=/>equals</a> |b|[|i|] for
-each |i| of |a|'s <a for=list>indices</a>; otherwise false.
+<p>A <a>list</a>'s <a>equality</a>, given |a| and |b|, returns true if |a|'s <a for=list>size</a>
+is |b|'s <a for=list>size</a> and |a|[|i|] <a for=/>equals</a> |b|[|i|] for each |i| of |a|'s
+<a for=list>indices</a>; otherwise false.
 
 <hr>
 
 <p>To <dfn export for=list>append</dfn> to a <a>list</a> that is not an <a>ordered set</a> is to
 add the given <a for=list>item</a> to the end of the list.
 
-<p>To <dfn export for=list>extend</dfn> a <a>list</a> that is not an <a>ordered set</a> |A| with a
-<a>list</a> |B|, <a for=list>for each</a> |item| of |B|, <a for=list>append</a> |item| to |A|.
+<p>To <dfn export for=list>extend</dfn> |A| (a <a>list</a> that is not an <a>ordered set</a>) with
+|B| (a <a>list</a>), <a for=list>for each</a> |item| of |B|, <a for=list>append</a> |item| to |A|.
 
 <div class=example id=example-list-extend>
  <ol>
@@ -1745,10 +1769,11 @@ set of steps on each <a for=list>item</a> in order, use phrasing of the form
 subsequent prose.
 
 <div algorithm=slice>
-<p>To <dfn export for=list,stack,queue,set>slice</dfn> a <a>list</a> |list|, with an optional
-integer <dfn export for=list/slice><var>from</var></dfn> (default 0) and an optional integer
-<dfn export for=list/slice><var>to</var></dfn> (default |list|'s <a for=list>size</a>), perform the
-following steps. They return a <a>list</a> of the same designation as |list|.
+<p>To <dfn export for=list,stack,queue,set>slice</dfn> |list| (a <a>list</a>), given
+<dfn export for=list/slice><var>from</var></dfn> (an integer) with default 0 and
+<dfn export for=list/slice><var>to</var></dfn> (an integer) with default |list|'s
+<a for=list>size</a>, perform the following steps. They return a <a>list</a> of the same designation
+as |list|.
 
 <ol>
  <li><p><a>Assert</a>: |from| is greater than or equal to 0.
@@ -1767,7 +1792,7 @@ following steps. They return a <a>list</a> of the same designation as |list|.
 </div>
 
 <div algorithm>
-<p>To check if a <a>list</a> |list| <dfn export for=list>has duplicates</dfn>:
+<p>To check if |list| (a <a>list</a>) <dfn export for=list>has duplicates</dfn>:
 
 <ol>
  <li><p>Let <var>seenItems</var> be « ».
@@ -1786,7 +1811,7 @@ following steps. They return a <a>list</a> of the same designation as |list|.
 </ol>
 </div>
 
-<p>To <dfn export for=list,stack,queue,set>clone</dfn> a <a>list</a> |list| is to return a
+<p>To <dfn export for=list,stack,queue,set>clone</dfn> |list| (a <a>list</a>) is to return a
 <a for=list>slice</a> of |list|.
 
 <p class=note>This is a "shallow clone", as the <a for=list>items</a> themselves are not cloned in
@@ -1798,19 +1823,19 @@ a new <a>ordered set</a> |clone|, so that <a for=set>replacing</a> "<code>a</cod
 "<code>foo</code>" in |clone| gives « "<code>foo</code>", "<code>b</code>", "<code>c</code>" »,
 while |original|[0] is still the <a>string</a> "<code>a</code>".
 
-<p>To <dfn export for=list,stack,queue,set>reverse</dfn> a <a>list</a> |list| is to create a new
+<p>To <dfn export for=list,stack,queue,set>reverse</dfn> |list| (a <a>list</a>) is to create a new
 <a>list</a> |reversed|, of the same designation, and, <a for=list>for each</a> |item| of |list|,
 <a for=list>prepend</a> |item| to |reversed|.
 
 <p>To <dfn export for=list,stack,queue,set lt="sort in ascending order|sorting in ascending order|sort|sorting">sort in ascending order</dfn>
-a <a>list</a> |list|, with a less than algorithm |lessThanAlgo|, is to create a new <a>list</a>
+|list| (a <a>list</a>), given |lessThanAlgo| (a less than algorithm), is to create a new <a>list</a>
 |sorted|, containing the same <a for=list>items</a> as |list| but sorted so that according to
 |lessThanAlgo|, each item is less than the one following it, if any. For items that sort the same
 (i.e., for which |lessThanAlgo| returns false for both comparisons), their relative order in
 |sorted| must be the same as it was in |list|.
 
 <p>To <dfn export for=list,stack,queue,set lt="sort in descending order|sorting in descending order">sort in descending order</dfn>
-a <a>list</a> |list|, with a less than algorithm |lessThanAlgo|, is to create a new <a>list</a>
+|list| (a <a>list</a>), given |lessThanAlgo| (a less than algorithm), is to create a new <a>list</a>
 |sorted|, containing the same <a for=list>items</a> as |list| but sorted so that according to
 |lessThanAlgo|, each item is less than the one preceding it, if any. For items that sort the same
 (i.e., for which |lessThanAlgo| returns false for both comparisons), their relative order in
@@ -1876,7 +1901,7 @@ contents be consistent between browsers. In those cases where order is not impor
 ordered sets; implementations can optimize based on the fact that the order is not observable.
 
 <div algorithm>
-<p>To <dfn export for=set>create</dfn> a [=/set=], given a [=/list=] |input|:
+<p>To <dfn export for=set>create</dfn> a [=/set=], given |input| (a [=/list=]):
 
 <ol>
  <li><p>Let |result| be an empty [=/set=].
@@ -1889,15 +1914,15 @@ ordered sets; implementations can optimize based on the fact that the order is n
 the given <a for=set>item</a>, then do nothing; otherwise, perform the normal <a>list</a>
 <a for=list>append</a> operation.
 
-<p>To <dfn export for=set>extend</dfn> an [=ordered set=] |A| with a [=list=] |B|, [=list/for each=]
-|item| of |B|, [=set/append=] |item| to |A|.
+<p>To <dfn export for=set>extend</dfn> |A| (an [=ordered set=]) with |B| (a [=list=]),
+[=list/for each=] |item| of |B|, [=set/append=] |item| to |A|.
 
 <p>To <dfn export for=set>prepend</dfn> to an <a>ordered set</a>: if the set
 <a for=list>contains</a> the given <a for=set>item</a>, then do nothing; otherwise, perform the
 normal <a>list</a> <a for=list>prepend</a> operation.
 
-<p>To <dfn export for=set lt=replace|replacing>replace</dfn> within an <a>ordered set</a>
-<var>set</var>, given <var>item</var> and <var>replacement</var>: if <var>set</var>
+<p>To <dfn export for=set lt=replace|replacing>replace</dfn> within <var>set</var> (an
+<a>ordered set</a>), given <var>item</var> and <var>replacement</var>: if <var>set</var>
 <a for=set>contains</a> <var>item</var> or <var>replacement</var>, then replace the first instance
 of either with <var>replacement</var> and <a for=set>remove</a> all other instances.
 
@@ -1967,15 +1992,15 @@ U+002C (,).
 "<code>a</code>" → `<code>x</code>`, "<code>b</code>" → `<code>y</code>` ]». Then
 |example|["<code>a</code>"] is the <a>byte sequence</a> `<code>x</code>`.
 
-<p>An <a>ordered map</a>'s <a>equality</a>, given <a>ordered maps</a> |a| and |b|, returns true if
-|a|'s <a for=map>size</a> is |b|'s <a for=map>size</a> and each <a for=map>entry</a> of |a| has a
+<p>An <a>ordered map</a>'s <a>equality</a>, given |a| and |b|, returns true if |a|'s
+<a for=map>size</a> is |b|'s <a for=map>size</a> and each <a for=map>entry</a> of |a| has a
 <a for=map>key</a> and a <a for=map>value</a> that <a for=/>equal</a> the <a for=map>key</a> and
 the <a for=map>value</a> of the <a for=map>entry</a> of |b| at the same position; otherwise false.
 
 <hr>
 
-<p>To <dfn export for=map lt="get|get the value">get the value of an entry</dfn> in an
-<a>ordered map</a> <var>map</var> given a <a for=map>key</a> <var>key</var> and an optional
+<p>To <dfn export for=map lt="get|get the value">get the value of an entry</dfn> in <var>map</var>
+(an <a>ordered map</a>) given <var>key</var> (a <a for=map>key</a>) and an optional
 <var>default</var>:
 
 <ol>
@@ -2041,7 +2066,7 @@ a set of steps on each <a for=map>entry</a> in order, use phrasing of the form
 "<a for=map>For each</a> |key| → |value| of |map|", and then operate on |key| and |value| in the
 subsequent prose.
 
-<p>To <dfn export for=map>clone</dfn> an <a>ordered map</a> |map| is to create a new
+<p>To <dfn export for=map>clone</dfn> |map| (an <a>ordered map</a>) is to create a new
 <a>ordered map</a> |clone|, and, <a for=map>for each</a> |key| → |value| of |map|,
 <a for=map>set</a> |clone|[|key|] to |value|.
 
@@ -2057,14 +2082,14 @@ the corresponding <a for=map>value</a> in both |clone| and |original|, as they b
 same <a>list</a>.
 
 <p>To <dfn export for=map lt="sort in ascending order|sorting in ascending order|sort|sorting">sort in ascending order</dfn>
-a <a>map</a> |map|, with a less than algorithm |lessThanAlgo|, is to create a new <a>map</a>
+|map| (a <a>map</a>), given |lessThanAlgo| (a less than algorithm), is to create a new <a>map</a>
 |sorted|, containing the same <a for=map>entries</a> as |map| but sorted so that according to
 |lessThanAlgo|, each entry is less than the one following it, if any. For entries that sort the same
 (i.e., for which |lessThanAlgo| returns false for both comparisons), their relative order in
 |sorted| must be the same as it was in |map|.
 
 <p>To <dfn export for=map lt="sort in descending order|sorting in descending order">sort in descending order</dfn>
-a <a>map</a> |map|, with a less than algorithm |lessThanAlgo|, is to create a new <a>map</a>
+|map| (a <a>map</a>), given |lessThanAlgo| (a less than algorithm), is to create a new <a>map</a>
 |sorted|, containing the same <a for=map>entries</a> as |map| but sorted so that according to
 |lessThanAlgo|, each entry is less than the one preceding it, if any. For entries that sort the same
 (i.e., for which |lessThanAlgo| returns false for both comparisons), their relative order in
@@ -2094,10 +2119,10 @@ a <a>map</a> |map|, with a less than algorithm |lessThanAlgo|, is to create a ne
 <a for=/>equals</a> itself: its <a>equality</a> returns true if the two structs are
 <a for=/>identical to</a> each other; otherwise false.
 
-<p>The <dfn export for=struct>itemwise equality</dfn>, given <a>structs</a> |a| and |b|, returns
-true if each <a for=struct>item</a> of |a| <a for=/>equals</a> the <a for=struct>item</a> of |b|
-with the same <a for=struct>name</a>; otherwise false. A <a>struct</a>'s definition can specify that
-its <a>equality</a> is <a for=struct>itemwise equality</a>.
+<p>The <dfn export for=struct>itemwise equality</dfn>, given |a| and |b|, returns true if each
+<a for=struct>item</a> of |a| <a for=/>equals</a> the <a for=struct>item</a> of |b| with the same
+<a for=struct>name</a>; otherwise false. A <a>struct</a>'s definition can specify that its
+<a>equality</a> is <a for=struct>itemwise equality</a>.
 
 <div class=example id=example-struct-equality>
  <p>Using the definition of email above:
@@ -2172,7 +2197,7 @@ no longer has <a for=struct>itemwise equality</a>, unless its definition then sp
 specification. [[!ECMA-262]]
 
 <div algorithm>
-<p>To <dfn export>parse a JSON string to a JavaScript value</dfn>, given a <a>string</a> |string|:
+<p>To <dfn export>parse a JSON string to a JavaScript value</dfn>, given |string| (a <a>string</a>):
 
 <ol>
  <li><p>Return ? [$Call$](<a>%JSON.parse%</a>, undefined, « |string| »).
@@ -2182,7 +2207,7 @@ specification. [[!ECMA-262]]
 <div algorithm>
 <p>To
 <dfn export lt="parse JSON bytes to a JavaScript value|parse JSON from bytes">parse JSON bytes to a JavaScript value</dfn>,
-given a <a>byte sequence</a> |bytes|:
+given |bytes| (a <a>byte sequence</a>):
 
 <ol>
  <li><p>Let |string| be the result of running <a>UTF-8 decode</a> on |bytes|. [[!ENCODING]]
@@ -2192,8 +2217,8 @@ given a <a>byte sequence</a> |bytes|:
 </div>
 
 <div algorithm>
-<p>To <dfn export>serialize a JavaScript value to a JSON string</dfn>, given a JavaScript value
-|value|:
+<p>To <dfn export>serialize a JavaScript value to a JSON string</dfn>, given |value| (a
+JavaScript value):
 
 <ol>
  <li>
@@ -2217,7 +2242,7 @@ given a <a>byte sequence</a> |bytes|:
 <div algorithm>
 <p>To
 <dfn export lt="serialize a JavaScript value to JSON bytes|serialize JSON to bytes">serialize a JavaScript value to JSON bytes</dfn>,
-given a JavaScript value |value|:
+given |value| (a JavaScript value):
 
 <ol>
  <li><p>Let |string| be the result of <a>serializing a JavaScript value to a JSON string</a> given
@@ -2237,7 +2262,7 @@ standards, it is often more convenient to convert between JSON and realm-indepen
 <div algorithm>
 <p>To
 <dfn export lt="parse a JSON string to an Infra value|parse JSON into Infra values">parse a JSON string to an Infra value</dfn>,
-given a <a>string</a> |string|:
+given |string| (a <a>string</a>):
 
 <ol>
  <li><p>Let |jsValue| be ? [$Call$](<a>%JSON.parse%</a>, undefined, « |string| »).
@@ -2248,7 +2273,7 @@ given a <a>string</a> |string|:
 </div>
 
 <div algorithm>
-<p>To <dfn export>parse JSON bytes to an Infra value</dfn>, given a <a>byte sequence</a> |bytes|:
+<p>To <dfn export>parse JSON bytes to an Infra value</dfn>, given |bytes| (a <a>byte sequence</a>):
 
 <ol>
  <li><p>Let |string| be the result of running <a>UTF-8 decode</a> on |bytes|. [[!ENCODING]]
@@ -2258,8 +2283,8 @@ given a <a>string</a> |string|:
 </div>
 
 <div algorithm>
-<p>To <dfn>convert a JSON-derived JavaScript value to an Infra value</dfn>, given a JavaScript value
-|jsValue|:
+<p>To <dfn>convert a JSON-derived JavaScript value to an Infra value</dfn>, given |jsValue| (a
+JavaScript value):
 
 <ol>
  <li><p>If |jsValue| is <emu-val>null</emu-val>, |jsValue| [=is a Boolean=], |jsValue|
@@ -2312,8 +2337,8 @@ given a <a>string</a> |string|:
 </div>
 
 <div algorithm>
-<p>To <dfn export>serialize an Infra value to a JSON string</dfn>, given a <a>string</a>,
-<a>boolean</a>, number, null, <a>list</a>, or <a>string</a>-keyed <a>map</a> |value|:
+<p>To <dfn export>serialize an Infra value to a JSON string</dfn>, given |value| (a <a>string</a>,
+<a>boolean</a>, number, null, <a>list</a>, or <a>string</a>-keyed <a>map</a>):
 
 <ol>
  <li><p>Let |jsValue| be the result of
@@ -2328,8 +2353,8 @@ given a <a>string</a> |string|:
 </div>
 
 <div algorithm>
-<p>To <dfn export>serialize an Infra value to JSON bytes</dfn>, given a <a>string</a>,
-<a>boolean</a>, number, null, <a>list</a>, or <a>string</a>-keyed <a>map</a> |value|:
+<p>To <dfn export>serialize an Infra value to JSON bytes</dfn>, given |value| (a <a>string</a>,
+<a>boolean</a>, number, null, <a>list</a>, or <a>string</a>-keyed <a>map</a>):
 
 <ol>
  <li><p>Let |string| be the result of <a>serializing an Infra value to a JSON string</a>, given
@@ -2398,15 +2423,15 @@ you believe you need to use <a>convert an Infra value to a JSON-compatible JavaS
 
 <h2 id=forgiving-base64>Forgiving base64</h2>
 
-<p>To <dfn export>forgiving-base64 encode</dfn> given a <a>byte sequence</a> <var>data</var>, apply
-the base64 algorithm defined in section 4 of RFC 4648 to <var>data</var> and return the result.
-[[!RFC4648]]
+<p>To <dfn export>forgiving-base64 encode</dfn> given <var>data</var> (a <a>byte sequence</a>),
+apply the base64 algorithm defined in section 4 of RFC 4648 to <var>data</var> and return the
+result. [[!RFC4648]]
 
 <p class="note no-backref">This is named <a>forgiving-base64 encode</a> for symmetry with
 <a>forgiving-base64 decode</a>, which is different from the RFC as it defines error handling for
 certain inputs.
 
-<p>To <dfn export>forgiving-base64 decode</dfn> given a string <var>data</var>, run these steps:</p>
+<p>To <dfn export>forgiving-base64 decode</dfn> given <var>data</var> (a string):</p>
 
 <ol>
  <li><p>Remove all <a>ASCII whitespace</a> from <var>data</var>.
