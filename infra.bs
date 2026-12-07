@@ -1418,8 +1418,8 @@ trailing <a>ASCII whitespace</a> from <var>input</var>.
 <hr>
 
 <p>To <dfn export lt="collect a sequence of code points|collecting a sequence of code
-points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> (a condition)
-from <var>input</var> (a <a>string</a>), given <var>position</var> (a
+points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> from
+<var>input</var> (a <a>string</a>), given <var>position</var> (a
 <dfn export for="string">position variable</dfn> tracking the position of the calling algorithm
 within <var>input</var>):</p>
 
@@ -1694,8 +1694,8 @@ if |a|'s <a for=list>size</a> is |b|'s <a for=list>size</a> and |a|[|i|] <a for=
 
 <hr>
 
-<p>To <dfn export for=list>append</dfn> |item| (an <a for=list>item</a>) to |list| (a <a>list</a>
-that is not an <a>ordered set</a>) is to add |item| to the end of |list|.
+<p>To <dfn export for=list>append</dfn> |item| to |list| (a <a>list</a> that is not an
+<a>ordered set</a>) is to add |item| to the end of |list|.
 
 <p>To <dfn export for=list>extend</dfn> |A| (a <a>list</a> that is not an <a>ordered set</a>) with
 |B| (a <a>list</a>), <a for=list>for each</a> |item| of |B|, <a for=list>append</a> |item| to |A|.
@@ -1713,24 +1713,24 @@ that is not an <a>ordered set</a>) is to add |item| to the end of |list|.
  </ol>
 </div>
 
-<p>To <dfn export for=list>prepend</dfn> |item| (an <a for=list>item</a>) to |list| (a <a>list</a>
-that is not an <a>ordered set</a>) is to add |item| to the beginning of |list|.
+<p>To <dfn export for=list>prepend</dfn> |item| to |list| (a <a>list</a> that is not an
+<a>ordered set</a>) is to add |item| to the beginning of |list|.
 
 <p>To <dfn export for=list>replace</dfn> within |list| (a <a>list</a> that is not an
-<a>ordered set</a>), given |condition| (a condition) and |item| (an <a for=list>item</a>), is to
-replace all items from |list| that match |condition| with |item|, or do nothing if none do.
+<a>ordered set</a>), given |condition| and |item|, is to replace all items from |list| that match
+|condition| with |item|, or do nothing if none do.
 
 <p class=note>The above definitions are modified when the <a>list</a> is an <a>ordered set</a>; see
 below for <a for=set lt=append>ordered set append</a>, <a for=set>prepend</a>, and
 <a for=set>replace</a>.
 
-<p>To <dfn export for=list,set>insert</dfn> |item| (an <a for=list>item</a>) into |list| (a
-<a>list</a>) before |index| (an index) is to add |item| to |list| between |index| &minus; 1 and
-|index|. If |index| is 0, then <a for=list>prepend</a> |item| to |list|.
+<p>To <dfn export for=list,set>insert</dfn> |item| into |list| (a <a>list</a>) before |index| is to
+add |item| to |list| between |index| &minus; 1 and |index|. If |index| is 0, then
+<a for=list>prepend</a> |item| to |list|.
 
 <div algorithm>
 <p>To <dfn export for=list,set>remove</dfn> zero or more <a for=list>items</a> from |list| (a
-<a>list</a>), given |condition| (a condition):
+<a>list</a>), given |condition|:
 
 <ol>
  <li><p>Let |sizeBefore| be |list|'s <a for=list>size</a>.
@@ -1867,8 +1867,8 @@ and provide an expanded vocabulary for manipulating <a>lists</a>. Whenever JavaS
 but conventionally, the following operations are used to operate on it, instead of using
 <a for=list>append</a>, <a for=list>prepend</a>, or <a for=list>remove</a>.
 
-<p>To <dfn export for=stack>push</dfn> |item| (an <a for=stack>item</a>) onto |stack| (a
-<a>stack</a>) is to <a for=list>append</a> |item| to |stack|.
+<p>To <dfn export for=stack>push</dfn> |item| onto |stack| (a <a>stack</a>) is to
+<a for=list>append</a> |item| to |stack|.
 
 <p>To <dfn export for=stack>pop</dfn> from |stack| (a <a>stack</a>): if |stack|
 <a for=stack>is not empty</a>, then <a for=list>remove</a> its last <a for=stack>item</a> and return
@@ -1887,8 +1887,8 @@ instead, a combination of <a>while</a> and <a for=stack>pop</a> is more appropri
 but conventionally, the following operations are used to operate on it, instead of using
 <a for=list>append</a>, <a for=list>prepend</a>, or <a for=list>remove</a>.
 
-<p>To <dfn export for=queue>enqueue</dfn> |item| (an <a for=queue>item</a>) in |queue| (a
-<a>queue</a>) is to <a for=list>append</a> |item| to |queue|.
+<p>To <dfn export for=queue>enqueue</dfn> |item| in |queue| (a <a>queue</a>) is to
+<a for=list>append</a> |item| to |queue|.
 
 <p>To <dfn export for=queue>dequeue</dfn> from |queue| (a <a>queue</a>) is to <a for=list>remove</a>
 its first <a for=queue>item</a> and return it, if |queue| <a for=queue>is not empty</a>, or to
@@ -1918,22 +1918,21 @@ ordered sets; implementations can optimize based on the fact that the order is n
 </ol>
 </div>
 
-<p>To <dfn export for=set>append</dfn> |item| (an <a for=set>item</a>) to |set| (an
-<a>ordered set</a>): if |set| <a for=list>contains</a> |item|, then do nothing; otherwise, perform
-the normal <a>list</a> <a for=list>append</a> operation.
+<p>To <dfn export for=set>append</dfn> |item| to |set| (an <a>ordered set</a>): if |set|
+<a for=list>contains</a> |item|, then do nothing; otherwise, perform the normal <a>list</a>
+<a for=list>append</a> operation.
 
 <p>To <dfn export for=set>extend</dfn> |A| (an [=ordered set=]) with |B| (a [=list=]),
 [=list/for each=] |item| of |B|, [=set/append=] |item| to |A|.
 
-<p>To <dfn export for=set>prepend</dfn> |item| (an <a for=set>item</a>) to |set| (an
-<a>ordered set</a>): if |set| <a for=list>contains</a> |item|, then do nothing; otherwise, perform
-the normal <a>list</a> <a for=list>prepend</a> operation.
+<p>To <dfn export for=set>prepend</dfn> |item| to |set| (an <a>ordered set</a>): if |set|
+<a for=list>contains</a> |item|, then do nothing; otherwise, perform the normal <a>list</a>
+<a for=list>prepend</a> operation.
 
 <p>To <dfn export for=set lt=replace|replacing>replace</dfn> within <var>set</var> (an
-<a>ordered set</a>), given <var>item</var> (an <a for=set>item</a>) and <var>replacement</var> (an
-<a for=set>item</a>): if <var>set</var> <a for=set>contains</a> <var>item</var> or
-<var>replacement</var>, then replace the first instance of either with <var>replacement</var> and
-<a for=set>remove</a> all other instances.
+<a>ordered set</a>), given <var>item</var> and <var>replacement</var>: if <var>set</var>
+<a for=set>contains</a> <var>item</var> or <var>replacement</var>, then replace the first instance
+of either with <var>replacement</var> and <a for=set>remove</a> all other instances.
 
 <p class=example id=example-set-replace><a for="set">Replacing</a> "a" with "c" within the
 <a>ordered set</a> « "a", "b", "c" » gives « "c", "b" ». Within « "c", "b", "a" » it gives
@@ -2012,8 +2011,7 @@ of |b| at the same position; otherwise false.
 <hr>
 
 <p>To <dfn export for=map lt="get|get the value">get the value of an entry</dfn> in <var>map</var>
-(an <a>ordered map</a>) given <var>key</var> (a <a for=map>key</a>) and an optional
-<var>default</var> (a <a for=map>value</a>):
+(an <a>ordered map</a>) given <var>key</var> and an optional <var>default</var>:
 
 <ol>
  <li><p>If <var>map</var> does not <a for=map>contain</a> <var>key</var> and <var>default</var>
@@ -2040,15 +2038,15 @@ namely "<code>x</code>". |example|["<code>c</code>"] would hit an assert.
 |example|["<code>c</code>"] <a>with default</a> "<code>z</code>" is "<code>z</code>".
 
 <p>To <dfn export for=map lt="set|set the value">set the value of an entry</dfn> in |map| (an
-<a>ordered map</a>) to |value| (a <a for=map>value</a>), given |key| (a <a for=map>key</a>), is to
-update the value of any existing <a for=map>entry</a> if |map| <a for=map>contains</a> an entry with
-|key|, or if none such exists, to add a new entry with |key|/|value| to the end of |map|. We can
-also denote this by saying "<a for=map>set</a> |map|[|key|] to |value|".
+<a>ordered map</a>) to |value|, given |key|, is to update the value of any existing
+<a for=map>entry</a> if |map| <a for=map>contains</a> an entry with |key|, or if none such exists,
+to add a new entry with |key|/|value| to the end of |map|. We can also denote this by saying
+"<a for=map>set</a> |map|[|key|] to |value|".
 
 <p>To <dfn export for=map lt=remove>remove an entry</dfn> from |map| (an <a>ordered map</a>), given
-|condition| (a condition), is to remove all <a for=map>entries</a> from |map| that match
-|condition|, or do nothing if none do. If |condition| is having a certain <a for=map>key</a> |key|,
-then we can also denote this by saying "<a for=map>remove</a> |map|[|key|]".
+|condition|, is to remove all <a for=map>entries</a> from |map| that match |condition|, or do
+nothing if none do. If |condition| is having a certain <a for=map>key</a> |key|, then we can also
+denote this by saying "<a for=map>remove</a> |map|[|key|]".
 
 <p>To <dfn export for=map>clear</dfn> |map| (an <a>ordered map</a>) is to remove all
 <a for=map>entries</a> from |map|.
