@@ -896,11 +896,11 @@ confusion with an actual <a>string</a>.
 <p>A <a>byte sequence</a>'s <dfn export for="byte sequence">length</dfn> is the number of
 <a>bytes</a> it contains.
 
-<p>To <dfn export>byte-lowercase</dfn> a <a>byte sequence</a>, increase each <a>byte</a> it
-contains, in the range 0x41 (A) to 0x5A (Z), inclusive, by 0x20.
+<p>To <dfn export>byte-lowercase</dfn> <var>input</var> (a <a>byte sequence</a>), increase each
+<a>byte</a> <var>input</var> contains, in the range 0x41 (A) to 0x5A (Z), inclusive, by 0x20.
 
-<p>To <dfn export>byte-uppercase</dfn> a <a>byte sequence</a>, subtract each <a>byte</a> it
-contains, in the range 0x61 (a) to 0x7A (z), inclusive, by 0x20.
+<p>To <dfn export>byte-uppercase</dfn> <var>input</var> (a <a>byte sequence</a>), subtract each
+<a>byte</a> <var>input</var> contains, in the range 0x61 (a) to 0x7A (z), inclusive, by 0x20.
 
 <p>A <a>byte sequence</a> <var>A</var> is a <dfn export>byte-case-insensitive</dfn> match for a
 <a>byte sequence</a> <var>B</var>, if the <a>byte-lowercase</a> of <var>A</var> is the
@@ -1127,8 +1127,9 @@ where <a>UTF-8 encode</a> comes into play.
 
 <hr>
 
-<p>To <dfn export for="string,JavaScript string" id=javascript-string-convert>convert</dfn> a
-<a>string</a> into a <a>scalar value string</a>, replace any <a>surrogates</a> with U+FFFD (�).
+<p>To <dfn export for="string,JavaScript string" id=javascript-string-convert>convert</dfn>
+<var>input</var> (a <a>string</a>) into a <a>scalar value string</a>, replace any <a>surrogates</a>
+in <var>input</var> with U+FFFD (�).
 
 <div class=note>
  <p>The replaced surrogates are never part of surrogate pairs, since the process of interpreting the
@@ -1275,7 +1276,7 @@ code unit 0xFF5E, while the smiley is composed of two code units 0xD83D and 0XDE
 <hr>
 
 <p>The <dfn export>code unit substring</dfn> from <var>start</var> with length <var>length</var>
-within a <a>string</a> <var>string</var> is determined as follows:
+within <var>string</var> (a <a>string</a>) is determined as follows:
 
 <ol>
  <li><p><a>Assert</a>: <var>start</var> and <var>length</var> are nonnegative.</p></li>
@@ -1293,12 +1294,12 @@ within a <a>string</a> <var>string</var> is determined as follows:
 </ol>
 
 <p>The <dfn export lt="code unit substring by positions">code unit substring</dfn> from
-<var>start</var> to <var>end</var> within a <a>string</a> <var>string</var> is the <a>code
+<var>start</var> to <var>end</var> within <var>string</var> (a <a>string</a>) is the <a>code
 unit substring</a> from <var>start</var> with length <var>end</var> &minus; <var>start</var> within
 <var>string</var>.
 
 <p>The <dfn export lt="code unit substring to the end of the string">code unit substring</dfn> from
-<var>start</var> to the end of a <a>string</a> <var>string</var> is the
+<var>start</var> to the end of <var>string</var> (a <a>string</a>) is the
 <a lt="code unit substring by positions">code unit substring</a> from <var>start</var> to
 <var>string</var>'s <a for=string>length</a> within <var>string</var>.
 
@@ -1312,7 +1313,7 @@ is then formed by the code units between these positions. That explains why, for
 <a lt="code unit substring by positions">code unit substring</a> from 0 to 0 within the empty string
 is the empty string, even though there is no code unit at index 0 within the empty string.
 
-<p>The <dfn export>code point substring</dfn> within a <a>string</a> <var>string</var> from
+<p>The <dfn export>code point substring</dfn> within <var>string</var> (a <a>string</a>) from
 <var>start</var> with length <var>length</var> is determined as follows:
 
 <ol>
@@ -1331,12 +1332,12 @@ is the empty string, even though there is no code unit at index 0 within the emp
 </ol>
 
 <p>The <dfn export lt="code point substring by positions">code point substring</dfn> from
-<var>start</var> to <var>end</var> within a <a>string</a> <var>string</var> is the
+<var>start</var> to <var>end</var> within <var>string</var> (a <a>string</a>) is the
 <a>code point substring</a> within <var>string</var> from <var>start</var> with length
 <var>end</var> &minus; <var>start</var>.
 
 <p>The <dfn export lt="code point substring to the end of the string">code point substring</dfn>
-from <var>start</var> to the end of a <a>string</a> <var>string</var> is the
+from <var>start</var> to the end of <var>string</var> (a <a>string</a>) is the
 <a lt="code point substring by positions">code point substring</a> from <var>start</var> to
 <var>string</var>'s <a for=string>code point length</a> within <var>string</var>.
 
@@ -1362,11 +1363,13 @@ the <a for="code point">values</a> of <var>input</var>'s <a>code points</a>, in 
 
 <hr>
 
-<p>To <dfn export>ASCII lowercase</dfn> a <a>string</a>, replace all <a>ASCII upper alphas</a> in
-the <a>string</a> with their corresponding <a>code point</a> in <a>ASCII lower alpha</a>.
+<p>To <dfn export>ASCII lowercase</dfn> <var>input</var> (a <a>string</a>), replace all
+<a>ASCII upper alphas</a> in <var>input</var> with their corresponding <a>code point</a> in
+<a>ASCII lower alpha</a>.
 
-<p>To <dfn export>ASCII uppercase</dfn> a <a>string</a>, replace all <a>ASCII lower alphas</a> in
-the <a>string</a> with their corresponding <a>code point</a> in <a>ASCII upper alpha</a>.
+<p>To <dfn export>ASCII uppercase</dfn> <var>input</var> (a <a>string</a>), replace all
+<a>ASCII lower alphas</a> in <var>input</var> with their corresponding <a>code point</a> in
+<a>ASCII upper alpha</a>.
 
 <p>A <a>string</a> <var>A</var> is an <dfn export>ASCII case-insensitive</dfn> match for a
 <a>string</a> <var>B</var>, if the <a>ASCII lowercase</a> of <var>A</var> is the
@@ -1395,26 +1398,28 @@ for <var>input</var>.
 
 <hr>
 
-<p>To <dfn export>strip newlines</dfn> from a <a>string</a>, remove any U+000A LF and U+000D CR
-<a>code points</a> from the <a>string</a>.
+<p>To <dfn export>strip newlines</dfn> from <var>input</var> (a <a>string</a>), remove any
+U+000A LF and U+000D CR <a>code points</a> from <var>input</var>.
 
-<p>To <dfn export>normalize newlines</dfn> in a <a>string</a>, replace every U+000D CR U+000A LF
-<a>code point</a> pair with a single U+000A LF <a>code point</a>, and then replace every remaining
-U+000D CR <a>code point</a> with a U+000A LF <a>code point</a>.
+<p>To <dfn export>normalize newlines</dfn> in <var>input</var> (a <a>string</a>), replace every
+U+000D CR U+000A LF <a>code point</a> pair in <var>input</var> with a single U+000A LF
+<a>code point</a>, and then replace every remaining U+000D CR <a>code point</a> with a U+000A LF
+<a>code point</a>.
 
-<p>To <dfn export>strip leading and trailing ASCII whitespace</dfn> from a <a>string</a>, remove all
-<a>ASCII whitespace</a> that are at the start or the end of the <a>string</a>.
+<p>To <dfn export>strip leading and trailing ASCII whitespace</dfn> from <var>input</var> (a
+<a>string</a>), remove all <a>ASCII whitespace</a> that are at the start or the end of
+<var>input</var>.
 
-<p>To <dfn export>strip and collapse ASCII whitespace</dfn> in a <a>string</a>, replace any sequence
-of one or more consecutive <a>code points</a> that are <a>ASCII whitespace</a> in the <a>string</a>
-with a single U+0020 SPACE <a>code point</a>, and then remove any leading and trailing
-<a>ASCII whitespace</a> from that string.
+<p>To <dfn export>strip and collapse ASCII whitespace</dfn> in <var>input</var> (a <a>string</a>),
+replace any sequence of one or more consecutive <a>code points</a> that are <a>ASCII whitespace</a>
+in <var>input</var> with a single U+0020 SPACE <a>code point</a>, and then remove any leading and
+trailing <a>ASCII whitespace</a> from <var>input</var>.
 
 <hr>
 
 <p>To <dfn export lt="collect a sequence of code points|collecting a sequence of code
-points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> from
-<var>input</var> (a <a>string</a>), given <var>position</var> (a
+points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> (a condition)
+from <var>input</var> (a <a>string</a>), given <var>position</var> (a
 <dfn export for="string">position variable</dfn> tracking the position of the calling algorithm
 within <var>input</var>):</p>
 
@@ -1683,14 +1688,14 @@ list multiple assignment syntax is used.
  </ol>
 </div>
 
-<p>A <a>list</a>'s <a>equality</a>, given |a| and |b|, returns true if |a|'s <a for=list>size</a>
-is |b|'s <a for=list>size</a> and |a|[|i|] <a for=/>equals</a> |b|[|i|] for each |i| of |a|'s
-<a for=list>indices</a>; otherwise false.
+<p>A <a>list</a>'s <a>equality</a>, given |a| (a <a>list</a>) and |b| (a <a>list</a>), returns true
+if |a|'s <a for=list>size</a> is |b|'s <a for=list>size</a> and |a|[|i|] <a for=/>equals</a>
+|b|[|i|] for each |i| of |a|'s <a for=list>indices</a>; otherwise false.
 
 <hr>
 
-<p>To <dfn export for=list>append</dfn> to a <a>list</a> that is not an <a>ordered set</a> is to
-add the given <a for=list>item</a> to the end of the list.
+<p>To <dfn export for=list>append</dfn> |item| (an <a for=list>item</a>) to |list| (a <a>list</a>
+that is not an <a>ordered set</a>) is to add |item| to the end of |list|.
 
 <p>To <dfn export for=list>extend</dfn> |A| (a <a>list</a> that is not an <a>ordered set</a>) with
 |B| (a <a>list</a>), <a for=list>for each</a> |item| of |B|, <a for=list>append</a> |item| to |A|.
@@ -1708,28 +1713,29 @@ add the given <a for=list>item</a> to the end of the list.
  </ol>
 </div>
 
-<p>To <dfn export for=list>prepend</dfn> to a <a>list</a> that is not an <a>ordered set</a> is to
-add the given <a for=list>item</a> to the beginning of the list.
+<p>To <dfn export for=list>prepend</dfn> |item| (an <a for=list>item</a>) to |list| (a <a>list</a>
+that is not an <a>ordered set</a>) is to add |item| to the beginning of |list|.
 
-<p>To <dfn export for=list>replace</dfn> within a <a>list</a> that is not an <a>ordered set</a> is
-to replace all items from the list that match a given condition with the given <a for=list>item</a>,
-or do nothing if none do.
+<p>To <dfn export for=list>replace</dfn> within |list| (a <a>list</a> that is not an
+<a>ordered set</a>), given |condition| (a condition) and |item| (an <a for=list>item</a>), is to
+replace all items from |list| that match |condition| with |item|, or do nothing if none do.
 
 <p class=note>The above definitions are modified when the <a>list</a> is an <a>ordered set</a>; see
 below for <a for=set lt=append>ordered set append</a>, <a for=set>prepend</a>, and
 <a for=set>replace</a>.
 
-<p>To <dfn export for=list,set>insert</dfn> an <a for=list>item</a> into a <a>list</a> before an
-index is to add the given item to the list between the given index &minus; 1 and the given index. If
-the given index is 0, then <a for=list>prepend</a> the given item to the list.
+<p>To <dfn export for=list,set>insert</dfn> |item| (an <a for=list>item</a>) into |list| (a
+<a>list</a>) before |index| (an index) is to add |item| to |list| between |index| &minus; 1 and
+|index|. If |index| is 0, then <a for=list>prepend</a> |item| to |list|.
 
 <div algorithm>
-<p>To <dfn export for=list,set>remove</dfn> zero or more <a for=list>items</a> from a <a>list</a>:
+<p>To <dfn export for=list,set>remove</dfn> zero or more <a for=list>items</a> from |list| (a
+<a>list</a>), given |condition| (a condition):
 
 <ol>
  <li><p>Let |sizeBefore| be |list|'s <a for=list>size</a>.
 
- <li><p>Remove all items from the list that match a given condition, or do nothing if none do.
+ <li><p>Remove all items from |list| that match |condition|, or do nothing if none do.
 
  <li><p>Return true if |list|'s <a for=list>size</a> is less than |sizeBefore|; otherwise false.
 </ol>
@@ -1745,8 +1751,8 @@ the given index is 0, then <a for=list>prepend</a> the given item to the list.
  "<code>b</code>", "<code>ba</code>" ».
 </div>
 
-<p>To <dfn export for=list,stack,queue,set>empty</dfn> a <a>list</a> is to <a for=list>remove</a>
-all of its <a for=list>items</a>.
+<p>To <dfn export for=list,stack,queue,set>empty</dfn> |list| (a <a>list</a>) is to
+<a for=list>remove</a> all of |list|'s <a for=list>items</a>.
 
 <p>A <a>list</a> <dfn export for=list,stack,queue,set lt=contain|exist>contains</dfn> an
 <a for=list>item</a> if one of the list's <a for=list>items</a> <a for=/>equals</a> that item. We
@@ -1759,8 +1765,8 @@ can also denote this by saying that, for a <a>list</a> |list| and an index |inde
 <p>A <a>list</a> <dfn export for=list,stack,queue,set lt="is empty|is not empty">is empty</dfn> if
 its <a for=list>size</a> is zero.
 
-<p>To <dfn export for=list,stack,queue,set lt="get the indices|indices">get the indices</dfn> of a
-<a>list</a>, return <a lt="the exclusive range">the range</a> from 0 to the list's
+<p>To <dfn export for=list,stack,queue,set lt="get the indices|indices">get the indices</dfn> of
+|list| (a <a>list</a>), return <a lt="the exclusive range">the range</a> from 0 to |list|'s
 <a for=list>size</a>, exclusive.
 
 <p>To <dfn export for=list,set lt="iterate|for each">iterate</dfn> over a <a>list</a>, performing a
@@ -1861,13 +1867,14 @@ and provide an expanded vocabulary for manipulating <a>lists</a>. Whenever JavaS
 but conventionally, the following operations are used to operate on it, instead of using
 <a for=list>append</a>, <a for=list>prepend</a>, or <a for=list>remove</a>.
 
-<p>To <dfn export for=stack>push</dfn> onto a <a>stack</a> is to <a for=list>append</a> to it.
+<p>To <dfn export for=stack>push</dfn> |item| (an <a for=stack>item</a>) onto |stack| (a
+<a>stack</a>) is to <a for=list>append</a> |item| to |stack|.
 
-<p>To <dfn export for=stack>pop</dfn> from a <a>stack</a>: if the <a>stack</a>
+<p>To <dfn export for=stack>pop</dfn> from |stack| (a <a>stack</a>): if |stack|
 <a for=stack>is not empty</a>, then <a for=list>remove</a> its last <a for=stack>item</a> and return
 it; otherwise, return nothing.
 
-<p>To <dfn export for=stack>peek</dfn> into a <a>stack</a>: if the <a>stack</a>
+<p>To <dfn export for=stack>peek</dfn> into |stack| (a <a>stack</a>): if |stack|
 <a for=stack>is not empty</a>, then return its last <a for=stack>item</a>; otherwise, return
 nothing.
 
@@ -1880,11 +1887,12 @@ instead, a combination of <a>while</a> and <a for=stack>pop</a> is more appropri
 but conventionally, the following operations are used to operate on it, instead of using
 <a for=list>append</a>, <a for=list>prepend</a>, or <a for=list>remove</a>.
 
-<p>To <dfn export for=queue>enqueue</dfn> in a <a>queue</a> is to <a for=list>append</a> to it.
+<p>To <dfn export for=queue>enqueue</dfn> |item| (an <a for=queue>item</a>) in |queue| (a
+<a>queue</a>) is to <a for=list>append</a> |item| to |queue|.
 
-<p>To <dfn export for=queue>dequeue</dfn> from a <a>queue</a> is to <a for=list>remove</a> its first
-<a for=queue>item</a> and return it, if the <a>queue</a> <a for=queue>is not empty</a>, or to return
-nothing if it is.
+<p>To <dfn export for=queue>dequeue</dfn> from |queue| (a <a>queue</a>) is to <a for=list>remove</a>
+its first <a for=queue>item</a> and return it, if |queue| <a for=queue>is not empty</a>, or to
+return nothing if it is.
 
 <p>Although <a>queues</a> are <a>lists</a>, <a for=list>for each</a> must not be used with them;
 instead, a combination of <a>while</a> and <a for=queue>dequeue</a> is more appropriate.
@@ -1910,21 +1918,22 @@ ordered sets; implementations can optimize based on the fact that the order is n
 </ol>
 </div>
 
-<p>To <dfn export for=set>append</dfn> to an <a>ordered set</a>: if the set <a for=list>contains</a>
-the given <a for=set>item</a>, then do nothing; otherwise, perform the normal <a>list</a>
-<a for=list>append</a> operation.
+<p>To <dfn export for=set>append</dfn> |item| (an <a for=set>item</a>) to |set| (an
+<a>ordered set</a>): if |set| <a for=list>contains</a> |item|, then do nothing; otherwise, perform
+the normal <a>list</a> <a for=list>append</a> operation.
 
 <p>To <dfn export for=set>extend</dfn> |A| (an [=ordered set=]) with |B| (a [=list=]),
 [=list/for each=] |item| of |B|, [=set/append=] |item| to |A|.
 
-<p>To <dfn export for=set>prepend</dfn> to an <a>ordered set</a>: if the set
-<a for=list>contains</a> the given <a for=set>item</a>, then do nothing; otherwise, perform the
-normal <a>list</a> <a for=list>prepend</a> operation.
+<p>To <dfn export for=set>prepend</dfn> |item| (an <a for=set>item</a>) to |set| (an
+<a>ordered set</a>): if |set| <a for=list>contains</a> |item|, then do nothing; otherwise, perform
+the normal <a>list</a> <a for=list>prepend</a> operation.
 
 <p>To <dfn export for=set lt=replace|replacing>replace</dfn> within <var>set</var> (an
-<a>ordered set</a>), given <var>item</var> and <var>replacement</var>: if <var>set</var>
-<a for=set>contains</a> <var>item</var> or <var>replacement</var>, then replace the first instance
-of either with <var>replacement</var> and <a for=set>remove</a> all other instances.
+<a>ordered set</a>), given <var>item</var> (an <a for=set>item</a>) and <var>replacement</var> (an
+<a for=set>item</a>): if <var>set</var> <a for=set>contains</a> <var>item</var> or
+<var>replacement</var>, then replace the first instance of either with <var>replacement</var> and
+<a for=set>remove</a> all other instances.
 
 <p class=example id=example-set-replace><a for="set">Replacing</a> "a" with "c" within the
 <a>ordered set</a> « "a", "b", "c" » gives « "c", "b" ». Within « "c", "b", "a" » it gives
@@ -1945,17 +1954,19 @@ of either with <var>replacement</var> and <a for=set>remove</a> all other instan
 <a for=set>unordered equal</a>, but they are not <a for=/>equal</a>, as the <a>equality</a> of
 <a>lists</a> takes the order of their <a for=list>items</a> into account.
 
-<p>The <dfn export for=set>intersection</dfn> of <a>ordered sets</a> |A| and |B|, is the result
-of creating a new <a>ordered set</a> |set| and, <a for=list>for each</a> |item| of |A|, if |B|
-<a for=set>contains</a> |item|, <a for=set>appending</a> |item| to |set|.
-
-<p>The <dfn export for=set>union</dfn> of <a>ordered sets</a> |A| and |B|, is the result of
-<a for=list>cloning</a> |A| as |set| and, <a for=list>for each</a> |item| of |B|,
+<p>The <dfn export for=set>intersection</dfn> of |A| (an <a>ordered set</a>) and |B| (an
+<a>ordered set</a>) is the result of creating a new <a>ordered set</a> |set| and,
+<a for=list>for each</a> |item| of |A|, if |B| <a for=set>contains</a> |item|,
 <a for=set>appending</a> |item| to |set|.
 
-<p>The <dfn export for=set>difference</dfn> of <a>ordered sets</a> |A| and |B|, is the result
-of creating a new <a>ordered set</a> |set| and, <a for=list>for each</a> |item| of |A|, if |B|
-[=set/contains|does not contain=] |item|, <a for=set>appending</a> |item| to |set|.
+<p>The <dfn export for=set>union</dfn> of |A| (an <a>ordered set</a>) and |B| (an
+<a>ordered set</a>) is the result of <a for=list>cloning</a> |A| as |set| and,
+<a for=list>for each</a> |item| of |B|, <a for=set>appending</a> |item| to |set|.
+
+<p>The <dfn export for=set>difference</dfn> of |A| (an <a>ordered set</a>) and |B| (an
+<a>ordered set</a>) is the result of creating a new <a>ordered set</a> |set| and,
+<a for=list>for each</a> |item| of |A|, if |B| [=set/contains|does not contain=] |item|,
+<a for=set>appending</a> |item| to |set|.
 
 <hr>
 
@@ -1992,16 +2003,17 @@ U+002C (,).
 "<code>a</code>" → `<code>x</code>`, "<code>b</code>" → `<code>y</code>` ]». Then
 |example|["<code>a</code>"] is the <a>byte sequence</a> `<code>x</code>`.
 
-<p>An <a>ordered map</a>'s <a>equality</a>, given |a| and |b|, returns true if |a|'s
-<a for=map>size</a> is |b|'s <a for=map>size</a> and each <a for=map>entry</a> of |a| has a
-<a for=map>key</a> and a <a for=map>value</a> that <a for=/>equal</a> the <a for=map>key</a> and
-the <a for=map>value</a> of the <a for=map>entry</a> of |b| at the same position; otherwise false.
+<p>An <a>ordered map</a>'s <a>equality</a>, given |a| (an <a>ordered map</a>) and |b| (an
+<a>ordered map</a>), returns true if |a|'s <a for=map>size</a> is |b|'s <a for=map>size</a> and each
+<a for=map>entry</a> of |a| has a <a for=map>key</a> and a <a for=map>value</a> that
+<a for=/>equal</a> the <a for=map>key</a> and the <a for=map>value</a> of the <a for=map>entry</a>
+of |b| at the same position; otherwise false.
 
 <hr>
 
 <p>To <dfn export for=map lt="get|get the value">get the value of an entry</dfn> in <var>map</var>
 (an <a>ordered map</a>) given <var>key</var> (a <a for=map>key</a>) and an optional
-<var>default</var>:
+<var>default</var> (a <a for=map>value</a>):
 
 <ol>
  <li><p>If <var>map</var> does not <a for=map>contain</a> <var>key</var> and <var>default</var>
@@ -2027,33 +2039,32 @@ default value.
 namely "<code>x</code>". |example|["<code>c</code>"] would hit an assert.
 |example|["<code>c</code>"] <a>with default</a> "<code>z</code>" is "<code>z</code>".
 
-<p>To <dfn export for=map lt="set|set the value">set the value of an entry</dfn> in an
-<a>ordered map</a> to a given <a for=map>value</a> is to update the value of any existing
-<a for=map>entry</a> if the map <a for=map>contains</a> an entry with the given <a for=map>key</a>,
-or if none such exists, to add a new entry with the given key/value to the end of the map. We can
-also denote this by saying, for an <a>ordered map</a> |map|, key |key|, and value |value|,
-"<a for=map>set</a> |map|[|key|] to |value|".
+<p>To <dfn export for=map lt="set|set the value">set the value of an entry</dfn> in |map| (an
+<a>ordered map</a>) to |value| (a <a for=map>value</a>), given |key| (a <a for=map>key</a>), is to
+update the value of any existing <a for=map>entry</a> if |map| <a for=map>contains</a> an entry with
+|key|, or if none such exists, to add a new entry with |key|/|value| to the end of |map|. We can
+also denote this by saying "<a for=map>set</a> |map|[|key|] to |value|".
 
-<p>To <dfn export for=map lt=remove>remove an entry</dfn> from an <a>ordered map</a> is to remove
-all <a for=map>entries</a> from the map that match a given condition, or do nothing if none do. If
-the condition is having a certain <a for=map>key</a>, then we can also denote this by saying, for
-an <a>ordered map</a> |map| and key |key|, "<a for=map>remove</a> |map|[|key|]".
+<p>To <dfn export for=map lt=remove>remove an entry</dfn> from |map| (an <a>ordered map</a>), given
+|condition| (a condition), is to remove all <a for=map>entries</a> from |map| that match
+|condition|, or do nothing if none do. If |condition| is having a certain <a for=map>key</a> |key|,
+then we can also denote this by saying "<a for=map>remove</a> |map|[|key|]".
 
-<p>To <dfn export for=map>clear</dfn> an <a>ordered map</a> is to remove all <a for=map>entries</a>
-from the map.
+<p>To <dfn export for=map>clear</dfn> |map| (an <a>ordered map</a>) is to remove all
+<a for=map>entries</a> from |map|.
 
 <p>An <a>ordered map</a> <dfn export for=map lt=exist|contain id=map-exists>contains an
 <a for=map>entry</a> with a given key</dfn> if there exists an entry whose <a for=map>key</a>
 <a for=/>equals</a> that key. We can also denote this by saying that, for an <a>ordered map</a>
 |map| and key |key|, "|map|[|key|] <a for=map>exists</a>".
 
-<p>To <dfn export for=map lt="getting the keys|get the keys|keys">get the keys</dfn> of an
-<a>ordered map</a>, return a new <a>ordered set</a> whose <a for=set>items</a> are each of the
-<a for=map>keys</a> in the map's <a for=map>entries</a>.
+<p>To <dfn export for=map lt="getting the keys|get the keys|keys">get the keys</dfn> of |map| (an
+<a>ordered map</a>), return a new <a>ordered set</a> whose <a for=set>items</a> are each of the
+<a for=map>keys</a> in |map|'s <a for=map>entries</a>.
 
-<p>To <dfn export for=map lt="getting the values|get the values|values">get the values</dfn> of an
-<a>ordered map</a>, return a new <a>list</a> whose <a for=list>items</a> are each of the
-<a for=map>values</a> in the map's <a for=map>entries</a>.
+<p>To <dfn export for=map lt="getting the values|get the values|values">get the values</dfn> of
+|map| (an <a>ordered map</a>), return a new <a>list</a> whose <a for=list>items</a> are each of the
+<a for=map>values</a> in |map|'s <a for=map>entries</a>.
 
 <p>An <a>ordered map</a>'s <dfn export for=map>size</dfn> is the <a for=set>size</a> of the result
 of running <a for=map>get the keys</a> on the map.
@@ -2119,10 +2130,11 @@ same <a>list</a>.
 <a for=/>equals</a> itself: its <a>equality</a> returns true if the two structs are
 <a for=/>identical to</a> each other; otherwise false.
 
-<p>The <dfn export for=struct>itemwise equality</dfn>, given |a| and |b|, returns true if each
-<a for=struct>item</a> of |a| <a for=/>equals</a> the <a for=struct>item</a> of |b| with the same
-<a for=struct>name</a>; otherwise false. A <a>struct</a>'s definition can specify that its
-<a>equality</a> is <a for=struct>itemwise equality</a>.
+<p>The <dfn export for=struct>itemwise equality</dfn>, given |a| (a <a>struct</a>) and |b| (a
+<a>struct</a>), returns true if each <a for=struct>item</a> of |a| <a for=/>equals</a> the
+<a for=struct>item</a> of |b| with the same <a for=struct>name</a>; otherwise false. A
+<a>struct</a>'s definition can specify that its <a>equality</a> is
+<a for=struct>itemwise equality</a>.
 
 <div class=example id=example-struct-equality>
  <p>Using the definition of email above:
