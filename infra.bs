@@ -1417,11 +1417,13 @@ trailing <a>ASCII whitespace</a> from <var>input</var>.
 
 <hr>
 
+<p>A <dfn export for="string">position variable</dfn> for a <a>string</a> tracks the position of an
+algorithm within that <a>string</a>.
+
 <p>To <dfn export lt="collect a sequence of code points|collecting a sequence of code
 points">collect a sequence of <a>code points</a></dfn> meeting <var>condition</var> from
-<var>input</var> (a <a>string</a>), given <var>position</var> (a
-<dfn export for="string">position variable</dfn> tracking the position of the calling algorithm
-within <var>input</var>):</p>
+<var>input</var> (a <a>string</a>), given <var>position</var> (a <a>position variable</a> for
+<var>input</var>):</p>
 
 <ol>
  <li><p>Let <var>result</var> be the empty <a>string</a>.
@@ -1445,9 +1447,10 @@ within <var>input</var>):</p>
 <a>position variable</a> in the calling algorithm.
 
 <p>To <dfn export>skip ASCII whitespace</dfn> within <var>input</var> (a <a>string</a>) given
-<var>position</var> (a <a>position variable</a>), <a>collect a sequence of code points</a> that are
-<a>ASCII whitespace</a> from <var>input</var> given <var>position</var>. The collected
-<a>code points</a> are not used, but <var>position</var> is still updated.
+<var>position</var> (a <a>position variable</a> for <var>input</var>),
+<a>collect a sequence of code points</a> that are <a>ASCII whitespace</a> from <var>input</var>
+given <var>position</var>. The collected <a>code points</a> are not used, but <var>position</var>
+is still updated.
 
 <hr>
 
