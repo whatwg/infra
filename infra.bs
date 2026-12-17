@@ -58,13 +58,14 @@ urlPrefix: https://tc39.github.io/ecma262/#; spec: ECMA-262;
 /* Parameter tables; remove once https://resources.whatwg.org/standard.css has these. Until then,
    undo the line-height that standard.css gives every .brief. */
 table.brief { line-height: inherit; }
-table.brief, table.brief th, table.brief td { border: hidden; }
+table.brief, table.brief thead, table.brief tbody, table.brief th, table.brief td { border: none; }
 table.brief { margin: 0.5em 0 0.5em 2.25em; }
 table.brief th { text-align: left; padding: 0 0.6em 0 0; }
 table.brief td { padding: 0 0.6em 0 0; }
+table.brief tr { border-bottom: 1px solid var(--a-underline); }
+table.brief tbody tr:last-child { border-bottom: none; }
 p:has(+ table.brief) { margin-bottom: 0.5em; }
 table.brief + p { margin-top: 0.5em; }
-table.brief tbody tr:hover, table.brief tbody tr:focus-within { box-shadow: 0 1px 0 0 var(--text); }
 </style>
 
 
