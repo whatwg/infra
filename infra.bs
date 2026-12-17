@@ -59,12 +59,11 @@ urlPrefix: https://tc39.github.io/ecma262/#; spec: ECMA-262;
    undo the line-height that standard.css gives every .brief. */
 table.brief { line-height: inherit; }
 table.brief, table.brief thead, table.brief tbody, table.brief th, table.brief td { border: none; }
-table.brief { margin: 0.5em 0 0.5em 2.25em; }
+table.brief { margin: -0.75em 0 0.5em 2.25em; } /* collapses with p's 1.25em to 0.5em */
 table.brief th { text-align: left; padding: 0 0.6em 0 0; }
 table.brief td { padding: 0 0.6em 0 0; }
 table.brief tr { border-bottom: 1px solid var(--a-underline); }
 table.brief tbody tr:last-child { border-bottom: none; }
-p:has(+ table.brief) { margin-bottom: 0.5em; }
 table.brief + p { margin-top: 0.5em; }
 </style>
 
