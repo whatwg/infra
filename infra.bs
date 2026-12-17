@@ -54,6 +54,15 @@ urlPrefix: https://tc39.github.io/ecma262/#; spec: ECMA-262;
 .exemplary-prose {
   margin-left: 2em;
 }
+
+/* Parameter tables; remove once https://resources.whatwg.org/standard.css has these */
+.params, .params th, .params td { border: hidden; }
+.params { margin: 0.5em 0 0.5em 2.25em; }
+.params th { text-align: left; padding: 0 0.6em 0 0; }
+.params td { padding: 0 0.6em 0 0; }
+p:has(+ .params) { margin-bottom: 0.5em; }
+.params + p { margin-top: 0.5em; }
+.params tbody tr:hover, .params tbody tr:focus-within { box-shadow: 0 1px 0 0 var(--text); }
 </style>
 
 
@@ -475,6 +484,97 @@ Trap</cite></a> for discussion of this in the context of programming languages.
 <p>Another complementary technique for improving clarity is to package up related values into a
 <a>struct</a>, and pass that struct as a parameter. This is especially applicable when the same set
 of related values is used as the input to multiple algorithms.
+
+
+<h4 id=algorithm-params-table>Parameter tables</h4>
+
+<p>Standards can also list an algorithm's parameters in a table. Consider this form when an
+algorithm has many parameters (as a rough guide, 8 or more), especially when they mix required
+parameters, defaults, and optional parameters.
+
+<div class=exemplary-prose>
+ <p>To <dfn ignore>[algorithm name]</dfn>, given
+
+ <table class=params>
+  <thead>
+   <tr>
+    <th>Parameter
+    <th>Type
+    <th>Default
+  <tbody>
+   <tr>
+    <td><var ignore>[parameter1]</var>
+    <td>[type1]
+    <td>
+   <tr>
+    <td><var ignore>[parameter2]</var>
+    <td>[type2]
+    <td>[default value]
+   <tr>
+    <td><var ignore>[parameter3]</var>
+    <td>[type3]
+    <td>not given
+ </table>
+
+ <p>perform the following steps. They return a [return type].
+</div>
+
+<p>As with the other forms, "perform the following steps:" can be used for algorithms that do not
+return a value. Types are written without an article, e.g., "[=boolean=]" or "[=string=] or null".
+The Default cell determines whether a parameter is optional:
+
+<ul class=brief>
+ <li>If it is empty, the parameter is required.
+
+ <li>If it contains a value, the parameter is optional and that value is its default.
+
+ <li>If it contains "not given", the parameter is optional without a default value, and the
+ algorithm body can check whether it was given.
+</ul>
+
+<p>Leave out the Default column if every parameter is required. Named parameters are still marked
+up as both variables and definitions, in the Parameter cell. Otherwise, the requirements above
+still apply.
+
+<div class=example id=example-algorithm-params-table>
+ <p>To <dfn ignore id=example-navigate-algo-table>navigate</dfn>, given
+
+ <table class=params>
+  <thead>
+   <tr>
+    <th>Parameter
+    <th>Type
+    <th>Default
+  <tbody>
+   <tr>
+    <td><var ignore>navigable</var>
+    <td>navigable
+    <td>
+   <tr>
+    <td><var ignore>resource</var>
+    <td>resource
+    <td>
+   <tr>
+    <td><dfn ignore id=example-navigate-algo-table-navigationType
+    ><var ignore>navigationType</var></dfn>
+    <td>[=string=]
+    <td>not given
+   <tr>
+    <td><dfn ignore id=example-navigate-algo-table-exceptionsEnabled
+    ><var ignore>exceptionsEnabled</var></dfn>
+    <td>[=boolean=]
+    <td>false
+ </table>
+
+ <p>perform the following steps:
+
+ <ol class=brief>
+  <li>&hellip;
+  <li>If <var ignore>navigationType</var> was given, then do something with
+  <var ignore>navigationType</var>.
+  <li>&hellip;
+ </ol>
+</div>
 
 
 <h3 id=variables>Variables</h3>
