@@ -555,13 +555,13 @@ still apply.
     <td>resource
     <td>
    <tr>
-    <td><dfn ignore id=example-navigate-algo-table-navigationType
-    ><var ignore>navigationType</var></dfn>
+    <td><dfn ignore
+    id=example-navigate-algo-table-navigationType><var ignore>navigationType</var></dfn>
     <td>[=string=]
     <td>not given
    <tr>
-    <td><dfn ignore id=example-navigate-algo-table-exceptionsEnabled
-    ><var ignore>exceptionsEnabled</var></dfn>
+    <td><dfn ignore
+    id=example-navigate-algo-table-exceptionsEnabled><var ignore>exceptionsEnabled</var></dfn>
     <td>[=boolean=]
     <td>false
  </table>
