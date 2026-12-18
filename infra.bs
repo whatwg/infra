@@ -480,8 +480,8 @@ of related values is used as the input to multiple algorithms.
 <h4 id=algorithm-params-table>Parameter tables</h4>
 
 <p>Standards can also list an algorithm's parameters in a table. Consider this form when an
-algorithm has many parameters (as a rough guide, 8 or more), especially when they mix required
-parameters, defaults, and optional parameters.
+algorithm has many parameters (as a rough guide, eight or more), especially when they mix required
+and optional parameters.
 
 <div class=exemplary-prose>
  <p>To <dfn ignore>[algorithm name]</dfn>, given
@@ -511,8 +511,8 @@ parameters, defaults, and optional parameters.
 </div>
 
 <p>As with the other forms, "perform the following steps:" can be used for algorithms that do not
-return a value. Types are written without an article, e.g., "[=boolean=]" or "[=string=] or null".
-The Default cell determines whether a parameter is optional:
+return a value. Types in the table are written without an article, e.g., "[=boolean=]" or
+"[=string=] or null". The Default cell determines whether a parameter is optional:
 
 <ul class=brief>
  <li>If it is empty, the parameter is required.
