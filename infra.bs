@@ -337,7 +337,7 @@ algorithm's name. Those can follow the name directly or be introduced by a prepo
 
 <p class=example id=example-algorithm-declaration-given>To <dfn ignore>queue a global task</dfn> on
 <var ignore>source</var> (a task source), given <var ignore>global</var> (a global object) and
-<var ignore>steps</var> (a series of steps):
+<var ignore>steps</var> (an <a>algorithm</a> ()):
 
 <p>Types should be included in algorithm declarations, but may be omitted if the parameter name is
 clear enough, or if they are otherwise clear from context. (For example, because the algorithm is
@@ -607,6 +607,80 @@ assigned cannot differ from the number of <a for=tuple>items</a> in the <a>tuple
 </div>
 
 
+<h3 id=algorithm-values>Algorithm values</h3>
+
+<p>Algorithms are values too. An <dfn export>algorithm</dfn> can be assigned to a variable, stored
+in a <a>struct</a>'s <a for=struct>item</a> or a <a>list</a>, passed as an argument to another
+algorithm, and <a for=algorithm>run</a>.
+
+<p>The type of an <a>algorithm</a> is written as "an algorithm ([parameter types]) &rarr; [return
+type]". The parameter types are separated by commas and written without an article, as in
+<a href=#algorithm-params-table>parameter tables</a>. "()" is for an <a>algorithm</a> that does not
+take any arguments, "&rarr; [return type]" is left out for one that does not return a value, and
+optional parameters are written as "optional [type]".
+
+<div class="example allow-2119" id=example-algorithm-types>
+ <ul class=brief>
+  <li><var ignore>processBody</var> (an <a>algorithm</a> (<a>byte sequence</a>))
+  <li><var ignore>filter</var> (null or an <a>algorithm</a> (node) &rarr; <a>boolean</a>)
+  <li><var ignore>getLabel</var> (an <a>algorithm</a> () &rarr; <a>string</a> or null)
+  <li class=allow-2119><var ignore>onError</var> (an <a>algorithm</a> (optional exception))
+ </ul>
+</div>
+
+<p>The same type can also be written in words, as "an algorithm taking [parameter types] and
+returning [return type]". Write "taking no arguments" for an <a>algorithm</a> that does not take
+any, and leave out "and returning [return type]" for one that does not return a value.
+
+<p>As with other types, these types are implicit <a href=#assertions>assertions</a> about the
+arguments an <a>algorithm</a> is <a for=algorithm>run</a> with and the value it returns. Just "an
+algorithm" does not say what the <a>algorithm</a> takes or returns, and so does not assert anything
+about it.
+
+<p>An <a>algorithm</a> is created by writing "the following algorithm", followed by its parameters,
+if any, introduced with "given" as in <a href=#algorithm-declaration>declarations</a>, and then
+its steps. An <a>algorithm</a> with a single step can be written in a single sentence instead, as
+"an algorithm that", followed by its parameters, if any, and the step.
+
+<p>The steps of an <a>algorithm</a> can use the variables of the algorithm it is created in. They
+use those variables themselves, not copies of their values: they see any changes made to them after
+the <a>algorithm</a> is created, and they can set them.
+
+<p>To <dfn export for=algorithm lt=run>run</dfn> an <a>algorithm</a> given zero or more
+arguments, perform its steps, with its parameters set to the arguments in order. This is written as
+"run |algorithm| given |a| and |b|" or, to use the value it returns, as "the result of running
+|algorithm| given |a| and |b|".
+
+<div class=example id=example-algorithm-values>
+ <ol>
+  <li><p>Let |count| be 0.
+
+  <li>
+   <p>Let |increase| be the following algorithm, given |amount| (a number):
+
+   <ol>
+    <li><p>Set |count| to |count| + |amount|.
+
+    <li><p>Return |count|.
+   </ol>
+  </li>
+
+  <li><p>Let |reset| be an algorithm that sets |count| to 0.
+
+  <li><p><a for=algorithm>Run</a> |increase| given 2.
+
+  <li><p><a>Assert</a>: the result of <a for=algorithm>running</a> |increase| given 3 is 5.
+
+  <li><p><a for=algorithm>Run</a> |reset|.
+
+  <li><p><a>Assert</a>: |count| is 0.
+ </ol>
+
+ <p>|increase| is an <a>algorithm</a> (number) &rarr; number, and |reset| is an <a>algorithm</a> ().
+ Both change |count|, which belongs to the algorithm that creates them.
+</div>
+
+
 <h3 id=algorithm-control-flow>Control flow</h3>
 
 <p>The control flow of algorithms is such that a requirement to "return" or "throw" terminates the
@@ -614,6 +688,10 @@ algorithm the statement was in. "Return" will hand the given value, if any, to i
 will make the caller automatically rethrow the given value, if any, and thereby terminate the
 caller's algorithm. Using prose the caller has the ability to "catch" the exception and perform
 another action.
+
+<p>For an <a>algorithm</a> created inside another algorithm, the statement is in the created
+<a>algorithm</a>, and its caller is whatever <a for=algorithm>runs</a> it. "Return" and "throw" do
+not terminate the algorithm that created it.
 
 
 <h3 id=algorithm-conditional-abort>Conditional abort</h3>
@@ -824,13 +902,12 @@ Standard that should be reported and addressed.
 <p>A value |a| <dfn export lt="is|identical to">is</dfn> (or is <a for=/>identical to</a>) a value
 |b| if they are the same value. For values of primitive data types this means that they have the
 same contents, e.g., two <a for=/>strings</a> are identical when they consist of the same sequence
-of <a>code units</a>. For values of other data types, such as <a for=/>lists</a>,
-<a for=/>maps</a>, and <a>structs</a>, this means that they are the same instance; two such values
-that were created separately are never identical to each other, even if their contents are the
-same.
+of <a>code units</a>. For values of other data types, such as <a for=/>lists</a>, <a for=/>maps</a>,
+<a>structs</a>, and <a>algorithms</a>, this means that they are the same instance; two such values
+that were created separately are never identical to each other, even if their contents are the same.
 
-<p>A data type has an <dfn export>equality</dfn>, which is an algorithm that takes two values of
-that data type and returns a <a>boolean</a>. Unless defined otherwise, a data type's
+<p>A data type has an <dfn export>equality</dfn>, which is an <a>algorithm</a> taking two values of
+that data type and returning a <a>boolean</a>. Unless defined otherwise, a data type's
 <a>equality</a> returns true if the two values are <a for=/>identical to</a> each other; otherwise
 false. This standard defines a different <a>equality</a> for <a for=/>lists</a>,
 <a for=/>maps</a>, and <a>tuples</a>.
