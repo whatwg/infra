@@ -2400,7 +2400,7 @@ JavaScript value):
     <li><p>Let |length| be ! [$ToLength$](! [$Get$](|jsValue|, "<code>length</code>")).
 
     <li>
-      <p>[=list/For each=] |index| of [=the range=] 0 to |length| &minus; 1, inclusive:
+      <p>[=set/For each=] |index| of [=the exclusive range|the range=] 0 to |length|, exclusive:
 
       <ol>
        <li><p>Let |indexName| be ! [$ToString$](|index|).
