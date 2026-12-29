@@ -1084,7 +1084,7 @@ follow them by their rendered form between parentheses, for legibility.
 </div>
 
 <p class=example id=example-code-point-notation-hard-to-render><a>Code points</a> that are difficult
-to render unambigiously, such as U+000A, can be referred to as "U+000A LF". U+0029 can be referred
+to render unambiguously, such as U+000A, can be referred to as "U+000A LF". U+0029 can be referred
 to as "U+0029 RIGHT PARENTHESIS", because even though it renders, this avoids unmatched parentheses.
 
 <p><a>Code points</a> are sometimes referred to as <a>characters</a> and in certain contexts are
